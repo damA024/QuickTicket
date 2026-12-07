@@ -1,0 +1,17 @@
+{
+  "01-Poly-Cours-Docker.pdf": "43f0477043218e255d9c1fc7539cd403a79e832504f21d948085add6851f094e",
+  "TP-Note-QuickTicket/TP-Note-QuickTicket-Sujet.pdf": "e544e10f5282ad841fa10f0458bea907daaa88161258886ba89af73890e3cbc1",
+  "TP-Note-QuickTicket/quickticket/catalog-api/config.py": "678c3e2e378f2d2cfa405c54647af8e55460697cf9b5ae9e08d592709daa1e2d",
+  "TP-Note-QuickTicket/quickticket/catalog-api/requirements.txt": "b4a205ab35902230fe190781c3d13a683dffe2b2a27adf1b39e3f07c1d1d7ea4",
+  "TP-Note-QuickTicket/quickticket/catalog-api/seed.py": "12f6cdf9eb39f190d482660a00d4959026d1a874e87b19c56dd35416da4f50a2",
+  "TP-Note-QuickTicket/quickticket/catalog-api/app.py": "873421039f489481b857b3ee42f7a01a69fcba6df89cc77cbb230b536ed37075",
+  "TP-Note-QuickTicket/quickticket/web/default.conf.template": "d5e61b916cfdec8a7b71065067051c7c9f637a64afbbb2581503b0a15167df30",
+  "TP-Note-QuickTicket/quickticket/db/orders-init.sql": "278ba31fba3d1fb3225007cb31737e6e77d76fbad3c17393ef5993ab863d098c",
+  "TP-Note-QuickTicket/quickticket/worker/worker.py": "a5f72d70ee9e01ee8ba5981407e6c25229946c834178dbb0869476de53e9ea61",
+  "TP-Note-QuickTicket/quickticket/worker/requirements.txt": "7e97a49fc8a2ccd5a506ef9e409b4b5a4b32a9223deb60fde406b1285e4a194e",
+  "TP-Note-QuickTicket/quickticket/orders-api/package.json": "a41e575dd6082d0d182ce82479419a5fd87d66a4320c4a02c44f8808aed2e0f0",
+  "TP-Note-QuickTicket/quickticket/web/public/index.html": "efb4e2a02d5288a22157d3266851c15c87412bd2993e936e898b9ccb25122c5a",
+  "TP-Note-QuickTicket/quickticket/web/public/style.css": "40e2ba1a824ecd73f78355bc59215afc4fd010606eda342eb3b1d91b5e9cd725",
+  "TP-Note-QuickTicket/quickticket/web/public/app.js": "b6fcbe71a8c47e27dd2317e4ed2c792e2e212181627c2df7c606f8c0e303500b",
+  "TP-Note-QuickTicket/quickticket/orders-api/src/index.js": "914c54634788adaebd765ec935f6baced2dd2c1fcfdfe4caecb98659cfad71a3"
+}

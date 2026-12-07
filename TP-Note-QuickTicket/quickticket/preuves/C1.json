@@ -1,0 +1,22 @@
+{
+  "name": "C1",
+  "at": "2026-12-07T08:01:41.995886+00:00",
+  "cwd": "/Users/adam/Desktop/esgi/docker/projet/TP-Note-QuickTicket/quickticket",
+  "entries": [
+    {
+      "command": "docker compose ps -a",
+      "output": "NAME                             IMAGE                            COMMAND                  SERVICE       CREATED              STATUS                          PORTS\nquickticket-adam-catalog-api-1   quickticket-adam-catalog:1.0.0   \"uvicorn app:app --h…\"   catalog-api   About a minute ago   Up About a minute (healthy)     8000/tcp\nquickticket-adam-catalog-db-1    postgres:16-alpine               \"docker-entrypoint.s…\"   catalog-db    About a minute ago   Up About a minute (healthy)     5432/tcp\nquickticket-adam-mailpit-1       axllent/mailpit:v1.27.8          \"/mailpit\"               mailpit       About a minute ago   Up About a minute (healthy)     127.0.0.1:8025->8025/tcp\nquickticket-adam-orders-api-1    quickticket-adam-orders:1.0.0    \"docker-entrypoint.s…\"   orders-api    About a minute ago   Up About a minute (healthy)     4000/tcp\nquickticket-adam-orders-db-1     postgres:16-alpine               \"docker-entrypoint.s…\"   orders-db     About a minute ago   Up About a minute (healthy)     5432/tcp\nquickticket-adam-redis-1         redis:7-alpine                   \"docker-entrypoint.s…\"   redis         About a minute ago   Up About a minute (healthy)     6379/tcp\nquickticket-adam-seed-1          quickticket-adam-catalog:1.0.0   \"python seed.py\"         seed          About a minute ago   Exited (0) About a minute ago   \nquickticket-adam-web-1           quickticket-adam-web:1.0.0       \"/docker-entrypoint.…\"   web           About a minute ago   Up 55 seconds (healthy)         127.0.0.1:8080->80/tcp\nquickticket-adam-worker-1        quickticket-adam-worker:1.0.0    \"python worker.py\"       worker        About a minute ago   Up 55 seconds (healthy)         \n",
+      "exit": 0
+    },
+    {
+      "command": "docker compose logs --no-color seed",
+      "output": "seed-1  | [seed] 6 concerts inseres\nseed-1  | [seed] termine\n",
+      "exit": 0
+    },
+    {
+      "command": "curl -sS --max-time 10 -w '\nHTTP %{http_code}\n' http://127.0.0.1:8080/api/about",
+      "output": "{\"deployed_by\":\"Adam OUACHRA\",\"container\":\"7175cb675c41\",\"started_at\":\"2026-12-07T08:00:35+00:00\"}\nHTTP 200\n",
+      "exit": 0
+    }
+  ]
+}

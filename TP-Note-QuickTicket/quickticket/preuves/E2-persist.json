@@ -1,0 +1,32 @@
+{
+  "name": "E2-persist",
+  "at": "2026-12-07T08:04:35.562225+00:00",
+  "cwd": "/Users/adam/Desktop/esgi/docker/projet/TP-Note-QuickTicket/quickticket",
+  "entries": [
+    {
+      "command": "docker compose exec -T orders-db psql -U orders -d orders -c 'SELECT id,status,ticket_code FROM orders ORDER BY id;'",
+      "output": " id | status | ticket_code \n----+--------+-------------\n  1 | issued | QT-B85993A1\n  2 | issued | QT-D0256CCF\n  3 | issued | QT-F71CEB5F\n(3 rows)\n\n",
+      "exit": 0
+    },
+    {
+      "command": "docker compose down",
+      "output": " Container quickticket-adam-worker-1 Stopping \n Container quickticket-adam-web-1 Stopping \n Container quickticket-adam-web-1 Stopped \n Container quickticket-adam-web-1 Removing \n Container quickticket-adam-web-1 Removed \n Container quickticket-adam-worker-1 Stopped \n Container quickticket-adam-worker-1 Removing \n Container quickticket-adam-worker-1 Removed \n Container quickticket-adam-mailpit-1 Stopping \n Container quickticket-adam-orders-api-1 Stopping \n Container quickticket-adam-orders-api-1 Stopped \n Container quickticket-adam-orders-api-1 Removing \n Container quickticket-adam-orders-api-1 Removed \n Container quickticket-adam-redis-1 Stopping \n Container quickticket-adam-orders-db-1 Stopping \n Container quickticket-adam-catalog-api-1 Stopping \n Container quickticket-adam-orders-db-1 Stopped \n Container quickticket-adam-orders-db-1 Removing \n Container quickticket-adam-orders-db-1 Removed \n Container quickticket-adam-redis-1 Stopped \n Container quickticket-adam-redis-1 Removing \n Container quickticket-adam-redis-1 Removed \n Container quickticket-adam-mailpit-1 Stopped \n Container quickticket-adam-mailpit-1 Removing \n Container quickticket-adam-mailpit-1 Removed \n Container quickticket-adam-catalog-api-1 Stopped \n Container quickticket-adam-catalog-api-1 Removing \n Container quickticket-adam-catalog-api-1 Removed \n Container quickticket-adam-seed-1 Stopping \n Container quickticket-adam-seed-1 Stopped \n Container quickticket-adam-seed-1 Removing \n Container quickticket-adam-seed-1 Removed \n Container quickticket-adam-catalog-db-1 Stopping \n Container quickticket-adam-catalog-db-1 Stopped \n Container quickticket-adam-catalog-db-1 Removing \n Container quickticket-adam-catalog-db-1 Removed \n Network quickticket-adam_catalog-back Removing \n Network qt-mesh-net Removing \n Network quickticket-adam_orders-back Removing \n Network quickticket-adam_jobs Removing \n Network qt-mesh-net Removed \n Network quickticket-adam_catalog-back Removed \n Network quickticket-adam_orders-back Removed \n Network quickticket-adam_jobs Removed \n",
+      "exit": 0
+    },
+    {
+      "command": "docker compose up -d",
+      "output": " Network qt-mesh-net Creating \n Network qt-mesh-net Created \n Network quickticket-adam_orders-back Creating \n Network quickticket-adam_orders-back Created \n Network quickticket-adam_jobs Creating \n Network quickticket-adam_jobs Created \n Network quickticket-adam_catalog-back Creating \n Network quickticket-adam_catalog-back Created \n Container quickticket-adam-redis-1 Creating \n Container quickticket-adam-mailpit-1 Creating \n Container quickticket-adam-catalog-db-1 Creating \n Container quickticket-adam-orders-db-1 Creating \n Container quickticket-adam-mailpit-1 Created \n Container quickticket-adam-orders-db-1 Created \n Container quickticket-adam-catalog-db-1 Created \n Container quickticket-adam-seed-1 Creating \n Container quickticket-adam-redis-1 Created \n Container quickticket-adam-seed-1 Created \n Container quickticket-adam-catalog-api-1 Creating \n Container quickticket-adam-catalog-api-1 Created \n Container quickticket-adam-orders-api-1 Creating \n Container quickticket-adam-orders-api-1 Created \n Container quickticket-adam-worker-1 Creating \n Container quickticket-adam-web-1 Creating \n Container quickticket-adam-worker-1 Created \n Container quickticket-adam-web-1 Created \n Container quickticket-adam-catalog-db-1 Starting \n Container quickticket-adam-orders-db-1 Starting \n Container quickticket-adam-redis-1 Starting \n Container quickticket-adam-mailpit-1 Starting \n Container quickticket-adam-redis-1 Started \n Container quickticket-adam-catalog-db-1 Started \n Container quickticket-adam-catalog-db-1 Waiting \n Container quickticket-adam-orders-db-1 Started \n Container quickticket-adam-mailpit-1 Started \n Container quickticket-adam-catalog-db-1 Healthy \n Container quickticket-adam-seed-1 Starting \n Container quickticket-adam-seed-1 Started \n Container quickticket-adam-seed-1 Waiting \n Container quickticket-adam-catalog-db-1 Waiting \n Container quickticket-adam-seed-1 Exited \n Container quickticket-adam-catalog-db-1 Healthy \n Container quickticket-adam-catalog-api-1 Starting \n Container quickticket-adam-catalog-api-1 Started \n Container quickticket-adam-orders-db-1 Waiting \n Container quickticket-adam-redis-1 Waiting \n Container quickticket-adam-catalog-api-1 Waiting \n Container quickticket-adam-redis-1 Healthy \n Container quickticket-adam-orders-db-1 Healthy \n Container quickticket-adam-catalog-api-1 Healthy \n Container quickticket-adam-orders-api-1 Starting \n Container quickticket-adam-orders-api-1 Started \n Container quickticket-adam-mailpit-1 Waiting \n Container quickticket-adam-orders-api-1 Waiting \n Container quickticket-adam-redis-1 Waiting \n Container quickticket-adam-orders-api-1 Waiting \n Container quickticket-adam-catalog-api-1 Waiting \n Container quickticket-adam-redis-1 Healthy \n Container quickticket-adam-mailpit-1 Healthy \n Container quickticket-adam-catalog-api-1 Healthy \n Container quickticket-adam-orders-api-1 Healthy \n Container quickticket-adam-worker-1 Starting \n Container quickticket-adam-orders-api-1 Healthy \n Container quickticket-adam-web-1 Starting \n Container quickticket-adam-worker-1 Started \n Container quickticket-adam-web-1 Started \n",
+      "exit": 0
+    },
+    {
+      "command": "docker compose exec -T orders-db psql -U orders -d orders -c 'SELECT id,status,ticket_code FROM orders ORDER BY id;'",
+      "output": " id | status | ticket_code \n----+--------+-------------\n  1 | issued | QT-B85993A1\n  2 | issued | QT-D0256CCF\n  3 | issued | QT-F71CEB5F\n(3 rows)\n\n",
+      "exit": 0
+    },
+    {
+      "command": "docker compose logs --no-color seed",
+      "output": "seed-1  | [seed] table deja remplie (6 concerts), rien a faire\nseed-1  | [seed] termine\n",
+      "exit": 0
+    }
+  ]
+}

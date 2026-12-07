@@ -1,0 +1,72 @@
+{
+  "name": "E4",
+  "at": "2026-12-07T08:05:43.871115+00:00",
+  "cwd": "/Users/adam/Desktop/esgi/docker/projet/TP-Note-QuickTicket/quickticket",
+  "entries": [
+    {
+      "command": "docker compose ps -q catalog-db",
+      "output": "2908a8757ab20d7d397576deb46a2a2e11727b36f6ecb44018c996de251daab9\n",
+      "exit": 0
+    },
+    {
+      "command": "docker inspect --format '{{.Name}} published={{json .HostConfig.PortBindings}}' 2908a8757ab20d7d397576deb46a2a2e11727b36f6ecb44018c996de251daab9",
+      "output": "/quickticket-adam-catalog-db-1 published={}\n",
+      "exit": 0
+    },
+    {
+      "command": "docker compose ps -q orders-db",
+      "output": "eea5d68eada6bf6231609c84ce978b98783ea9b0a916cffbca0dc6f4d7494b11\n",
+      "exit": 0
+    },
+    {
+      "command": "docker inspect --format '{{.Name}} published={{json .HostConfig.PortBindings}}' eea5d68eada6bf6231609c84ce978b98783ea9b0a916cffbca0dc6f4d7494b11",
+      "output": "/quickticket-adam-orders-db-1 published={}\n",
+      "exit": 0
+    },
+    {
+      "command": "docker compose ps -q redis",
+      "output": "696559be240fd119a98eebf5df588c7738ae932661f730208f0e0add5fb7ae0d\n",
+      "exit": 0
+    },
+    {
+      "command": "docker inspect --format '{{.Name}} published={{json .HostConfig.PortBindings}}' 696559be240fd119a98eebf5df588c7738ae932661f730208f0e0add5fb7ae0d",
+      "output": "/quickticket-adam-redis-1 published={}\n",
+      "exit": 0
+    },
+    {
+      "command": "python3 -c 'import socket\nfor port in (5432,6379):\n s=socket.socket();s.settimeout(2);print('\"'\"'127.0.0.1'\"'\"',port,'\"'\"'connect_ex ='\"'\"',s.connect_ex(('\"'\"'127.0.0.1'\"'\"',port)));s.close()'",
+      "output": "127.0.0.1 5432 connect_ex = 61\n127.0.0.1 6379 connect_ex = 61\n",
+      "exit": 0
+    },
+    {
+      "command": "curl -sS --max-time 10 -w '\nHTTP %{http_code}\n' -X POST -H 'Content-Type: application/json' -d '{\"quantity\": 1, \"ticket_code\": \"INTRUSION\"}' http://127.0.0.1:8080/concerts/1/reserve",
+      "output": "<html>\n<head><title>405 Not Allowed</title></head>\n<body>\n<center><h1>405 Not Allowed</h1></center>\n<hr><center>nginx/1.28.3</center>\n</body>\n</html>\n\nHTTP 405\n",
+      "exit": 0
+    },
+    {
+      "command": "curl -sS --max-time 10 -w '\nHTTP %{http_code}\n' -X POST -H 'Content-Type: application/json' -d '{\"quantity\": 1, \"ticket_code\": \"INTRUSION\"}' http://127.0.0.1:8080/internal/orders/1/issued",
+      "output": "<html>\n<head><title>405 Not Allowed</title></head>\n<body>\n<center><h1>405 Not Allowed</h1></center>\n<hr><center>nginx/1.28.3</center>\n</body>\n</html>\n\nHTTP 405\n",
+      "exit": 0
+    },
+    {
+      "command": "curl -sS --max-time 10 -w '\nHTTP %{http_code}\n' -X POST -H 'Content-Type: application/json' -d '{\"quantity\": 1, \"ticket_code\": \"INTRUSION\"}' http://127.0.0.1:8080/api/concerts/1/reserve",
+      "output": "<html>\n<head><title>405 Not Allowed</title></head>\n<body>\n<center><h1>405 Not Allowed</h1></center>\n<hr><center>nginx/1.28.3</center>\n</body>\n</html>\n\nHTTP 405\n",
+      "exit": 0
+    },
+    {
+      "command": "curl -sS --max-time 10 -w '\nHTTP %{http_code}\n' -X POST -H 'Content-Type: application/json' -d '{\"quantity\": 1, \"ticket_code\": \"INTRUSION\"}' http://127.0.0.1:8080/api/internal/orders/1/issued",
+      "output": "<html>\n<head><title>405 Not Allowed</title></head>\n<body>\n<center><h1>405 Not Allowed</h1></center>\n<hr><center>nginx/1.28.3</center>\n</body>\n</html>\n\nHTTP 405\n",
+      "exit": 0
+    },
+    {
+      "command": "docker compose exec -T web nslookup orders-db",
+      "output": "Server:\t\t127.0.0.11\nAddress:\t127.0.0.11:53\n\nNon-authoritative answer:\n\n** server can't find orders-db: NXDOMAIN\n\n",
+      "exit": 1
+    },
+    {
+      "command": "docker compose exec -T orders-db psql -U orders -d orders -c 'SELECT count(*) FROM orders;'",
+      "output": " count \n-------\n     0\n(1 row)\n\n",
+      "exit": 0
+    }
+  ]
+}

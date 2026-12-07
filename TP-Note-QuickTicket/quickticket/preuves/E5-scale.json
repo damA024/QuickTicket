@@ -1,0 +1,17 @@
+{
+  "name": "E5-scale",
+  "at": "2026-12-07T08:05:51.452860+00:00",
+  "cwd": "/Users/adam/Desktop/esgi/docker/projet/TP-Note-QuickTicket/quickticket",
+  "entries": [
+    {
+      "command": "docker compose up -d --scale worker=3 --no-recreate",
+      "output": " Container quickticket-adam-redis-1 Running \n Container quickticket-adam-orders-db-1 Running \n Container quickticket-adam-catalog-db-1 Running \n Container quickticket-adam-mailpit-1 Running \n Container quickticket-adam-orders-api-1 Running \n Container quickticket-adam-web-1 Running \n Container quickticket-adam-worker-1 Running \n Container quickticket-adam-worker-3 Creating \n Container quickticket-adam-worker-2 Creating \n Container quickticket-adam-worker-3 Created \n Container quickticket-adam-worker-2 Created \n Container quickticket-adam-catalog-db-1 Waiting \n Container quickticket-adam-catalog-db-1 Healthy \n Container quickticket-adam-seed-1 Starting \n Container quickticket-adam-seed-1 Started \n Container quickticket-adam-catalog-db-1 Waiting \n Container quickticket-adam-seed-1 Waiting \n Container quickticket-adam-seed-1 Exited \n Container quickticket-adam-catalog-db-1 Healthy \n Container quickticket-adam-catalog-api-1 Starting \n Container quickticket-adam-catalog-api-1 Started \n Container quickticket-adam-catalog-api-1 Waiting \n Container quickticket-adam-orders-db-1 Waiting \n Container quickticket-adam-redis-1 Waiting \n Container quickticket-adam-redis-1 Healthy \n Container quickticket-adam-orders-db-1 Healthy \n Container quickticket-adam-catalog-api-1 Healthy \n Container quickticket-adam-orders-api-1 Waiting \n Container quickticket-adam-mailpit-1 Waiting \n Container quickticket-adam-redis-1 Waiting \n Container quickticket-adam-orders-api-1 Waiting \n Container quickticket-adam-catalog-api-1 Waiting \n Container quickticket-adam-mailpit-1 Healthy \n Container quickticket-adam-orders-api-1 Healthy \n Container quickticket-adam-redis-1 Healthy \n Container quickticket-adam-catalog-api-1 Healthy \n Container quickticket-adam-worker-2 Starting \n Container quickticket-adam-orders-api-1 Healthy \n Container quickticket-adam-worker-2 Started \n Container quickticket-adam-worker-3 Starting \n Container quickticket-adam-worker-3 Started \n",
+      "exit": 0
+    },
+    {
+      "command": "docker compose ps worker",
+      "output": "NAME                        IMAGE                           COMMAND              SERVICE   CREATED          STATUS                                     PORTS\nquickticket-adam-worker-1   quickticket-adam-worker:1.0.0   \"python worker.py\"   worker    59 seconds ago   Up 41 seconds (healthy)                    \nquickticket-adam-worker-2   quickticket-adam-worker:1.0.0   \"python worker.py\"   worker    8 seconds ago    Up Less than a second (health: starting)   \nquickticket-adam-worker-3   quickticket-adam-worker:1.0.0   \"python worker.py\"   worker    8 seconds ago    Up Less than a second (health: starting)   \n",
+      "exit": 0
+    }
+  ]
+}

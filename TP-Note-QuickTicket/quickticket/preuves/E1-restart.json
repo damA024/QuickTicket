@@ -1,0 +1,27 @@
+{
+  "name": "E1-restart",
+  "at": "2026-12-07T08:03:46.085404+00:00",
+  "cwd": "/Users/adam/Desktop/esgi/docker/projet/TP-Note-QuickTicket/quickticket",
+  "entries": [
+    {
+      "command": "docker compose start worker",
+      "output": " Container quickticket-adam-catalog-db-1 Waiting \n Container quickticket-adam-catalog-db-1 Healthy \n Container quickticket-adam-seed-1 Starting \n Container quickticket-adam-seed-1 Started \n Container quickticket-adam-catalog-db-1 Waiting \n Container quickticket-adam-seed-1 Waiting \n Container quickticket-adam-catalog-db-1 Healthy \n Container quickticket-adam-seed-1 Exited \n Container quickticket-adam-orders-db-1 Waiting \n Container quickticket-adam-redis-1 Waiting \n Container quickticket-adam-catalog-api-1 Waiting \n Container quickticket-adam-orders-db-1 Healthy \n Container quickticket-adam-catalog-api-1 Healthy \n Container quickticket-adam-redis-1 Healthy \n Container quickticket-adam-redis-1 Waiting \n Container quickticket-adam-orders-api-1 Waiting \n Container quickticket-adam-mailpit-1 Waiting \n Container quickticket-adam-orders-api-1 Healthy \n Container quickticket-adam-redis-1 Healthy \n Container quickticket-adam-mailpit-1 Healthy \n Container quickticket-adam-worker-1 Starting \n Container quickticket-adam-worker-1 Started \n",
+      "exit": 0
+    },
+    {
+      "command": "curl -sS --max-time 10 -w '\nHTTP %{http_code}\n' http://127.0.0.1:8080/api/orders",
+      "output": "[{\"id\":3,\"concert_id\":1,\"concert_name\":\"Nuit Électro\",\"quantity\":2,\"customer_name\":\"Adam OUACHRA - E1 B\",\"customer_email\":\"adam@quickticket.test\",\"status\":\"issued\",\"ticket_code\":\"QT-F71CEB5F\",\"created_at\":\"2026-12-07T08:03:09.591Z\",\"issued_at\":\"2026-12-07T08:03:43.130Z\"},{\"id\":2,\"concert_id\":1,\"concert_name\":\"Nuit Électro\",\"quantity\":2,\"customer_name\":\"Adam OUACHRA - E1 A\",\"customer_email\":\"adam@quickticket.test\",\"status\":\"issued\",\"ticket_code\":\"QT-D0256CCF\",\"created_at\":\"2026-12-07T08:03:09.314Z\",\"issued_at\":\"2026-12-07T08:03:40.113Z\"},{\"id\":1,\"concert_id\":1,\"concert_name\":\"Nuit Électro\",\"quantity\":2,\"customer_name\":\"Adam OUACHRA\",\"customer_email\":\"adam@quickticket.test\",\"status\":\"issued\",\"ticket_code\":\"QT-B85993A1\",\"created_at\":\"2026-12-07T08:02:14.050Z\",\"issued_at\":\"2026-12-07T08:02:17.074Z\"}]\nHTTP 200\n",
+      "exit": 0
+    },
+    {
+      "command": "docker compose exec -T redis redis-cli LLEN tickets",
+      "output": "0\n",
+      "exit": 0
+    },
+    {
+      "command": "docker compose logs --no-color --tail 12 worker",
+      "output": "worker-1  | [worker 4487a6b3b2c0] plateforme deployee par Adam OUACHRA\nworker-1  | [worker 4487a6b3b2c0] demarre, en attente sur la file \"tickets\"\nworker-1  | [worker 4487a6b3b2c0] commande 1 : fabrication du billet...\nworker-1  | [worker 4487a6b3b2c0] commande 1 : billet QT-B85993A1 envoye a adam@quickticket.test\nworker-1  | [worker 4487a6b3b2c0] signal 15 recu, arret apres la tache en cours\nworker-1  | [worker 4487a6b3b2c0] arrete\nworker-1  | [worker 4487a6b3b2c0] plateforme deployee par Adam OUACHRA\nworker-1  | [worker 4487a6b3b2c0] demarre, en attente sur la file \"tickets\"\nworker-1  | [worker 4487a6b3b2c0] commande 2 : fabrication du billet...\nworker-1  | [worker 4487a6b3b2c0] commande 2 : billet QT-D0256CCF envoye a adam@quickticket.test\nworker-1  | [worker 4487a6b3b2c0] commande 3 : fabrication du billet...\nworker-1  | [worker 4487a6b3b2c0] commande 3 : billet QT-F71CEB5F envoye a adam@quickticket.test\n",
+      "exit": 0
+    }
+  ]
+}

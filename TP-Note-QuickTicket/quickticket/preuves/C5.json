@@ -1,0 +1,22 @@
+{
+  "name": "C5",
+  "at": "2026-12-07T08:03:51.148906+00:00",
+  "cwd": "/Users/adam/Desktop/esgi/docker/projet/TP-Note-QuickTicket/quickticket",
+  "entries": [
+    {
+      "command": "docker compose --progress plain build worker",
+      "output": " Image quickticket-adam-catalog:1.0.0 Building \n Image quickticket-adam-worker:1.0.0 Building \n Image quickticket-adam-orders:1.0.0 Building \n Image quickticket-adam-catalog:1.0.0 Building \n#1 [internal] load local bake definitions\n#1 reading from stdin 2.25kB done\n#1 DONE 0.0s\n\n#2 [internal] load build definition from Dockerfile\n#2 transferring dockerfile: 295B done\n#2 DONE 0.0s\n\n#3 [internal] load metadata for docker.io/library/python:3.12-slim\n#3 DONE 0.5s\n\n#4 [internal] load .dockerignore\n#4 transferring context: 98B done\n#4 DONE 0.0s\n\n#5 [internal] load build context\n#5 transferring context: 4.01kB done\n#5 DONE 0.0s\n\n#6 [1/5] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016\n#6 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 done\n#6 DONE 0.0s\n\n#7 [2/5] WORKDIR /app\n#7 CACHED\n\n#8 [3/5] COPY requirements.txt ./\n#8 CACHED\n\n#9 [4/5] RUN pip install --no-cache-dir -r requirements.txt && useradd --uid 10001 --create-home app\n#9 CACHED\n\n#10 [5/5] COPY worker.py ./\n#10 DONE 0.0s\n\n#11 exporting to image\n#11 exporting layers 0.0s done\n#11 exporting manifest sha256:e8371d1f4b9825723568f7f73c92616d50c55c366b855e2d1fc4f85080a87393 done\n#11 exporting config sha256:921f8bfbf67182ef2083441521d55190a16769f9a731f6155e00f54de752ecbb done\n#11 exporting attestation manifest sha256:9969e5b0466685217d3c3e2c10c786b750d0cc61e347889d32819a53700af5ab done\n#11 exporting manifest list sha256:4bc768766a699d4ae016f2e5d7f24d6bfc6a8dab63ef8233a674652e43967a1b done\n#11 naming to docker.io/library/quickticket-adam-worker:1.0.0 done\n#11 unpacking to docker.io/library/quickticket-adam-worker:1.0.0 done\n#11 DONE 0.0s\n\n#12 resolving provenance for metadata file\n#12 DONE 0.0s\n Image quickticket-adam-worker:1.0.0 Built \n",
+      "exit": 0
+    },
+    {
+      "command": "docker compose --progress plain build worker",
+      "output": " Image quickticket-adam-worker:1.0.0 Building \n Image quickticket-adam-orders:1.0.0 Building \n Image quickticket-adam-catalog:1.0.0 Building \n Image quickticket-adam-catalog:1.0.0 Building \n#1 [internal] load local bake definitions\n#1 reading from stdin 2.25kB done\n#1 DONE 0.0s\n\n#2 [internal] load build definition from Dockerfile\n#2 transferring dockerfile: 295B done\n#2 DONE 0.0s\n\n#3 [internal] load metadata for docker.io/library/python:3.12-slim\n#3 DONE 0.2s\n\n#4 [internal] load .dockerignore\n#4 transferring context: 98B done\n#4 DONE 0.0s\n\n#5 [internal] load build context\n#5 transferring context: 3.95kB done\n#5 DONE 0.0s\n\n#6 [1/5] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016\n#6 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.0s done\n#6 DONE 0.0s\n\n#7 [3/5] COPY requirements.txt ./\n#7 CACHED\n\n#8 [2/5] WORKDIR /app\n#8 CACHED\n\n#9 [4/5] RUN pip install --no-cache-dir -r requirements.txt && useradd --uid 10001 --create-home app\n#9 CACHED\n\n#10 [5/5] COPY worker.py ./\n#10 CACHED\n\n#11 exporting to image\n#11 exporting layers done\n#11 exporting manifest sha256:2d210e90a5c4470e2e4156c806ad52aadb50240a25eec07a304f44c8cd4deb19 done\n#11 exporting config sha256:47709432f0b575969cec541cbb13d0719e454f7d7b7cf26823351e397b921397 done\n#11 exporting attestation manifest sha256:81ee1b143b76231be02beb9a8aa215ecfc4e184680eba607560391bc54d01bb9 done\n#11 exporting manifest list sha256:14f4a9c2094da12c3f0c304d61e6abc8f07556dc9f66de00aa86271a5037b2b4 done\n#11 naming to docker.io/library/quickticket-adam-worker:1.0.0 done\n#11 unpacking to docker.io/library/quickticket-adam-worker:1.0.0 done\n#11 DONE 0.0s\n\n#12 resolving provenance for metadata file\n#12 DONE 0.0s\n Image quickticket-adam-worker:1.0.0 Built \n",
+      "exit": 0
+    },
+    {
+      "command": "shasum -a 256 worker/worker.py",
+      "output": "a5f72d70ee9e01ee8ba5981407e6c25229946c834178dbb0869476de53e9ea61  worker/worker.py\n",
+      "exit": 0
+    }
+  ]
+}

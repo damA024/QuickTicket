@@ -1,0 +1,37 @@
+{
+  "name": "E3",
+  "at": "2026-12-07T08:07:00.697301+00:00",
+  "cwd": "/Users/adam/Desktop/esgi/docker/projet/TP-Note-QuickTicket/quickticket",
+  "entries": [
+    {
+      "command": "docker compose stop catalog-api",
+      "output": " Container quickticket-adam-catalog-api-1 Stopping \n Container quickticket-adam-catalog-api-1 Stopped \n",
+      "exit": 0
+    },
+    {
+      "command": "curl -sS --max-time 10 -w '\nHTTP %{http_code}\n' http://127.0.0.1:8080/api/concerts",
+      "output": "<html>\n<head><title>504 Gateway Time-out</title></head>\n<body>\n<center><h1>504 Gateway Time-out</h1></center>\n<hr><center>nginx/1.28.3</center>\n</body>\n</html>\n\nHTTP 504\n",
+      "exit": 0
+    },
+    {
+      "command": "curl -sS --max-time 10 -w '\nHTTP %{http_code}\n' http://127.0.0.1:8080/api/orders",
+      "output": "[]\nHTTP 200\n",
+      "exit": 0
+    },
+    {
+      "command": "curl -sS --max-time 10 -w '\nHTTP %{http_code}\n' -X POST -H 'Content-Type: application/json' -d '{\"concert_id\": 1, \"quantity\": 1, \"customer_name\": \"Test E3\", \"customer_email\": \"e3@quickticket.test\"}' http://127.0.0.1:8080/api/orders",
+      "output": "{\"error\":\"catalog-api injoignable (fetch failed)\"}\nHTTP 502\n",
+      "exit": 0
+    },
+    {
+      "command": "docker compose start catalog-api",
+      "output": " Container quickticket-adam-catalog-db-1 Waiting \n Container quickticket-adam-catalog-db-1 Healthy \n Container quickticket-adam-seed-1 Starting \n Container quickticket-adam-seed-1 Started \n Container quickticket-adam-seed-1 Waiting \n Container quickticket-adam-catalog-db-1 Waiting \n Container quickticket-adam-seed-1 Exited \n Container quickticket-adam-catalog-db-1 Healthy \n Container quickticket-adam-catalog-api-1 Starting \n Container quickticket-adam-catalog-api-1 Started \n",
+      "exit": 0
+    },
+    {
+      "command": "curl -sS --max-time 10 -w '\nHTTP %{http_code}\n' http://127.0.0.1:8080/api/concerts",
+      "output": "[{\"id\":1,\"name\":\"Nuit Électro\",\"city\":\"Paris\",\"concert_date\":\"2027-03-12\",\"price\":45.0,\"seats_left\":120},{\"id\":4,\"name\":\"Orchestre du Capitole\",\"city\":\"Toulouse\",\"concert_date\":\"2027-03-28\",\"price\":55.0,\"seats_left\":60},{\"id\":2,\"name\":\"Jazz sur les Quais\",\"city\":\"Lyon\",\"concert_date\":\"2027-04-02\",\"price\":32.0,\"seats_left\":80},{\"id\":6,\"name\":\"Scène Ouverte\",\"city\":\"Nantes\",\"concert_date\":\"2027-04-18\",\"price\":12.0,\"seats_left\":5},{\"id\":3,\"name\":\"Rock en Baie\",\"city\":\"Marseille\",\"concert_date\":\"2027-05-21\",\"price\":39.5,\"seats_left\":200},{\"id\":5,\"name\":\"Rap Session\",\"city\":\"Lille\",\"concert_date\":\"2027-06-05\",\"price\":29.0,\"seats_left\":150}]\nHTTP 200\n",
+      "exit": 0
+    }
+  ]
+}

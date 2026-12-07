@@ -1,0 +1,17 @@
+{
+  "name": "E3",
+  "at": "2026-12-07T08:05:43.415170+00:00",
+  "cwd": "/Users/adam/Desktop/esgi/docker/projet/TP-Note-QuickTicket/quickticket",
+  "entries": [
+    {
+      "command": "docker compose stop catalog-api",
+      "output": " Container quickticket-adam-catalog-api-1 Stopping \n Container quickticket-adam-catalog-api-1 Stopped \n",
+      "exit": 0
+    },
+    {
+      "command": "curl -sS --max-time 10 -w '\nHTTP %{http_code}\n' http://127.0.0.1:8080/api/concerts",
+      "output": "curl: (28) Operation timed out after 10006 milliseconds with 0 bytes received\n\nHTTP 000\n",
+      "exit": 28
+    }
+  ]
+}

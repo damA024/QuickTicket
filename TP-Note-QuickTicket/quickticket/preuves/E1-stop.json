@@ -1,0 +1,12 @@
+{
+  "name": "E1-stop",
+  "at": "2026-12-07T08:02:52.494008+00:00",
+  "cwd": "/Users/adam/Desktop/esgi/docker/projet/TP-Note-QuickTicket/quickticket",
+  "entries": [
+    {
+      "command": "docker compose stop worker",
+      "output": " Container quickticket-adam-worker-1 Stopping \n Container quickticket-adam-worker-1 Stopped \n",
+      "exit": 0
+    }
+  ]
+}

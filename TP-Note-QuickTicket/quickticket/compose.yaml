@@ -1,0 +1,196 @@
+name: quickticket-adam
+
+services:
+  catalog-db:
+    image: postgres:16-alpine
+    labels: {com.quickticket.tier: data}
+    environment:
+      POSTGRES_USER: catalog
+      POSTGRES_PASSWORD: ${CATALOG_DB_PASSWORD:?Copiez .env.example en .env}
+      POSTGRES_DB: catalog
+    volumes: [catalog-data:/var/lib/postgresql/data]
+    networks: [catalog-back]
+    restart: unless-stopped
+    healthcheck:
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
+      test: [CMD-SHELL, 'pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
+
+  orders-db:
+    image: postgres:16-alpine
+    labels: {com.quickticket.tier: data}
+    environment:
+      POSTGRES_USER: orders
+      POSTGRES_PASSWORD: ${ORDERS_DB_PASSWORD:?Copiez .env.example en .env}
+      POSTGRES_DB: orders
+    volumes:
+      - orders-data:/var/lib/postgresql/data
+      - ./db/orders-init.sql:/docker-entrypoint-initdb.d/orders-init.sql:ro
+    networks: [orders-back]
+    restart: unless-stopped
+    healthcheck:
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
+      test: [CMD-SHELL, 'pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
+
+  redis:
+    image: redis:7-alpine
+    labels: {com.quickticket.tier: queue}
+    command: [redis-server, --appendonly, "yes", --appendfsync, everysec]
+    volumes: [queue-data:/data]
+    networks: [jobs]
+    restart: unless-stopped
+    healthcheck:
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
+      test: [CMD, redis-cli, ping]
+
+  mailpit:
+    image: axllent/mailpit:v1.27.8
+    labels: {com.quickticket.tier: mail}
+    environment:
+      MP_DATABASE: /data/mailpit.db
+    volumes: [mail-data:/data]
+    ports: ["127.0.0.1:${MAIL_PORT:-8025}:8025"]
+    networks: [jobs]
+    restart: unless-stopped
+    healthcheck:
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
+      test: [CMD, /mailpit, readyz]
+
+  seed:
+    build: ./catalog-api
+    image: quickticket-adam-catalog:1.0.0
+    labels: {com.quickticket.tier: init}
+    command: [python, seed.py]
+    environment:
+      DB_HOST: catalog-db
+      DB_PORT: "5432"
+      DB_USER: catalog
+      DB_PASSWORD: ${CATALOG_DB_PASSWORD:?Copiez .env.example en .env}
+      DB_NAME: catalog
+      DEPLOYED_BY: ${DEPLOYED_BY:?Renseignez votre prenom et nom}
+    networks: [catalog-back]
+    depends_on:
+      catalog-db: {condition: service_healthy}
+    restart: "no"
+
+  catalog-api:
+    build: ./catalog-api
+    image: quickticket-adam-catalog:1.0.0
+    labels: {com.quickticket.tier: api}
+    environment:
+      DB_HOST: catalog-db
+      DB_PORT: "5432"
+      DB_USER: catalog
+      DB_PASSWORD: ${CATALOG_DB_PASSWORD:?Copiez .env.example en .env}
+      DB_NAME: catalog
+      DEPLOYED_BY: ${DEPLOYED_BY:?Renseignez votre prenom et nom}
+    networks: [qt-mesh-net, catalog-back]
+    depends_on:
+      seed: {condition: service_completed_successfully}
+      catalog-db: {condition: service_healthy}
+    restart: unless-stopped
+    healthcheck:
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2)"]
+
+  orders-api:
+    build: ./orders-api
+    image: quickticket-adam-orders:1.0.0
+    labels: {com.quickticket.tier: api}
+    environment:
+      DB_HOST: orders-db
+      DB_PORT: "5432"
+      DB_USER: orders
+      DB_PASSWORD: ${ORDERS_DB_PASSWORD:?Copiez .env.example en .env}
+      DB_NAME: orders
+      CATALOG_URL: http://catalog-api:8000
+      REDIS_URL: redis://redis:6379
+      QUEUE_NAME: tickets
+      PORT: "4000"
+    networks: [qt-mesh-net, orders-back, jobs]
+    depends_on:
+      orders-db: {condition: service_healthy}
+      redis: {condition: service_healthy}
+      catalog-api: {condition: service_healthy}
+    restart: unless-stopped
+    healthcheck:
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:4000/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+
+  worker:
+    build: ./worker
+    image: quickticket-adam-worker:1.0.0
+    labels: {com.quickticket.tier: worker}
+    environment:
+      REDIS_URL: redis://redis:6379
+      ORDERS_URL: http://orders-api:4000
+      SMTP_HOST: mailpit
+      SMTP_PORT: "1025"
+      DEPLOYED_BY: ${DEPLOYED_BY:?Renseignez votre prenom et nom}
+      QUEUE_NAME: tickets
+      PROCESSING_SECONDS: "3"
+    networks: [jobs]
+    depends_on:
+      redis: {condition: service_healthy}
+      orders-api: {condition: service_healthy}
+      mailpit: {condition: service_healthy}
+    restart: unless-stopped
+    stop_grace_period: 30s
+    healthcheck:
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
+      test: [CMD, python, -c, "import time,pathlib; p=pathlib.Path('/tmp/worker-heartbeat'); assert p.exists() and time.time()-p.stat().st_mtime < 30"]
+
+  web:
+    build: ./web
+    image: quickticket-adam-web:1.0.0
+    labels: {com.quickticket.tier: frontend}
+    environment:
+      CATALOG_URL: http://catalog-api:8000
+      ORDERS_URL: http://orders-api:4000
+    ports: ["127.0.0.1:${WEB_PORT:-8080}:80"]
+    networks: [qt-mesh-net]
+    depends_on:
+      catalog-api: {condition: service_healthy}
+      orders-api: {condition: service_healthy}
+    restart: unless-stopped
+    healthcheck:
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
+      test: [CMD, wget, -q, -O, /dev/null, http://127.0.0.1/]
+
+volumes:
+  catalog-data:
+  orders-data:
+  queue-data:
+  mail-data:
+
+networks:
+  qt-mesh-net:
+    name: qt-mesh-net
+  catalog-back:
+    internal: true
+  orders-back:
+    internal: true
+  jobs:

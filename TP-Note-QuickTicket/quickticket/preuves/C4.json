@@ -1,0 +1,22 @@
+{
+  "name": "C4",
+  "at": "2026-12-07T08:02:50.564808+00:00",
+  "cwd": "/Users/adam/Desktop/esgi/docker/projet/TP-Note-QuickTicket/quickticket",
+  "entries": [
+    {
+      "command": "docker network ls --filter label=com.docker.compose.project=quickticket-adam",
+      "output": "NETWORK ID     NAME                            DRIVER    SCOPE\n3f4abb0f311a   qt-mesh-net                     bridge    local\nb5b5949953d9   quickticket-adam_catalog-back   bridge    local\n8e0ca2df8bd8   quickticket-adam_jobs           bridge    local\ne4b6c6d139f2   quickticket-adam_orders-back    bridge    local\n",
+      "exit": 0
+    },
+    {
+      "command": "docker volume ls --filter label=com.docker.compose.project=quickticket-adam",
+      "output": "DRIVER    VOLUME NAME\nlocal     quickticket-adam_catalog-data\nlocal     quickticket-adam_mail-data\nlocal     quickticket-adam_orders-data\nlocal     quickticket-adam_queue-data\n",
+      "exit": 0
+    },
+    {
+      "command": "docker compose images",
+      "output": "CONTAINER                        REPOSITORY                 TAG                 PLATFORM            IMAGE ID            SIZE                CREATED\nquickticket-adam-catalog-api-1   quickticket-adam-catalog   1.0.0               linux/arm64         b00d2dea2ad3        53.8MB              2 minutes ago\nquickticket-adam-catalog-db-1    postgres                   16-alpine           linux/arm64/v8      f2f98726820d        114MB               2 weeks ago\nquickticket-adam-mailpit-1       axllent/mailpit            v1.27.8             linux/arm64         6abc8e633df1        16.9MB              14 months ago\nquickticket-adam-orders-api-1    quickticket-adam-orders    1.0.0               linux/arm64         df19b2f7b42c        62.7MB              2 minutes ago\nquickticket-adam-orders-db-1     postgres                   16-alpine           linux/arm64/v8      f2f98726820d        114MB               2 weeks ago\nquickticket-adam-redis-1         redis                      7-alpine            linux/arm64/v8      7f7d30b7fdd0        16.9MB              3 weeks ago\nquickticket-adam-seed-1          quickticket-adam-catalog   1.0.0               linux/arm64         b00d2dea2ad3        53.8MB              2 minutes ago\nquickticket-adam-web-1           quickticket-adam-web       1.0.0               linux/arm64         00d1e8f8f740        25.8MB              2 minutes ago\nquickticket-adam-worker-1        quickticket-adam-worker    1.0.0               linux/arm64         cff241118f6a        45.3MB              2 minutes ago\n",
+      "exit": 0
+    }
+  ]
+}
